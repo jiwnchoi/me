@@ -86,6 +86,10 @@ services:
     name: CHI 2026
     title: Reviewer
 
+  - id: pacificvis-2027
+    name: PacificVis 2027
+    title: Reviewer
+
   - id: uist-2026
     name: UIST 2026
     title: Reviewer
