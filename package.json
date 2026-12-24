@@ -12,7 +12,7 @@
     "lint:fix": "oxlint --fix",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check",
-    "postbuild": "pagefind --site .next/server/app --output-path public/_pagefind",
+    "postbuild": "node scripts/postbuild.mjs",
     "prepare": "lefthook install",
     "datagen": "node generate-data.js -i ./data -o ./data -a data-accessor.ts -x"
   },
