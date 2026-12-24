@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "pnpm datagen && concurrently --kill-others-on-fail \"next dev --webpack\" \"pnpm datagen --watch\"",
-    "build": "pnpm datagen && next build ",
+    "build": "pnpm datagen && node scripts/build.mjs",
     "typecheck": "node ./node_modules/typescript-next/bin/tsc --noEmit",
     "start": "next start",
     "prestart": "pnpm datagen",

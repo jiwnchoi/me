@@ -34,6 +34,12 @@ function hasHtml(dir) {
 
 const target = candidates.find(({ site }) => hasHtml(site));
 if (!target) {
+  // On Vercel the adapter has already moved the HTML and scripts/build.mjs
+  // indexed it into public/_pagefind before the adapter build.
+  if (existsSync("public/_pagefind/pagefind.js")) {
+    console.log("postbuild: Pagefind index already built; skipping");
+    process.exit(0);
+  }
   console.error(
     "postbuild: no prerendered HTML found in .vercel/output/static or .next/server/app; cannot build the Pagefind index.",
   );
